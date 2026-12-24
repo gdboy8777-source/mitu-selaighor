@@ -1,0 +1,47 @@
+{
+ "tea": {
+  "before": 11,
+  "after": 114,
+  "critter": "কুকুর",
+  "events": 6,
+  "f": 770,
+  "flyers": 2
+ },
+ "court": {
+  "before": 2,
+  "after": 96,
+  "critter": "মুরগি-ছানা",
+  "events": 5,
+  "f": 1426,
+  "flyers": 0
+ },
+ "exch": [
+  {
+   "kind": "cup",
+   "fT": 1149
+  },
+  {
+   "kind": "money",
+   "fT": 1696
+  }
+ ],
+ "sub": {
+  "text": "আরে ফারুক, শুনেছ? কাগজে লিখেছে, চালের দাম নাকি আবার বাড়বে!",
+  "f": 283
+ },
+ "lane": {
+  "before": 11,
+  "after": 114,
+  "critter": "কুকুর"
+ },
+ "bazaar": {
+  "before": 101,
+  "after": 150,
+  "critter": "ছাগল"
+ },
+ "ghat": {
+  "before": 38,
+  "after": 70,
+  "critter": "গরু"
+ }
+}

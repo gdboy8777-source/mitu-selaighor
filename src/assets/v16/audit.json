@@ -1,0 +1,38 @@
+{
+ "before": {
+  "tag": "v15 (before)",
+  "stories": 50,
+  "seconds": 2861.166666666667,
+  "camPanPxPerSec": 100.5,
+  "zoomChangePerMin": 4.9,
+  "reversalsPerMin": 10.61,
+  "shakePxRms": 7.67,
+  "tiltDegAvg": 0.27,
+  "whips": 62,
+  "cinemaShots": 274,
+  "popOutInPlainSight": 12,
+  "popInInPlainSight": 22,
+  "exits": 12,
+  "enters": 24,
+  "bigFaunaFramesNearActorPct": 49.8,
+  "maxBigFaunaHopPx": 0
+ },
+ "after": {
+  "tag": "v16 (after)",
+  "stories": 50,
+  "seconds": 2861.166666666667,
+  "camPanPxPerSec": 57.3,
+  "zoomChangePerMin": 1.78,
+  "reversalsPerMin": 3.86,
+  "shakePxRms": 0.11,
+  "tiltDegAvg": 0,
+  "whips": 0,
+  "cinemaShots": 194,
+  "popOutInPlainSight": 0,
+  "popInInPlainSight": 0,
+  "exits": 6,
+  "enters": 0,
+  "bigFaunaFramesNearActorPct": 6.5,
+  "maxBigFaunaHopPx": 0
+ }
+}

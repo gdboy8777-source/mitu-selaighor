@@ -1,0 +1,145 @@
+import type { Action, Emotion, GestureName, Story } from "./types";
+
+// ═══════════════════════════════════════════════════════════════════════════
+//  v13 · পরিচালকের কাট (Director's Cut) — লম্বা, আবেগ-চালিত অভিনয়ের গল্প
+//  নিয়ম: ছোট ছোট "দাঁড়িয়ে-কথা" নয়; প্রতিটি গল্পে চলা, বসা, তোলা, ফেলা, আলিঙ্গন, সত্যিকারের প্রস্থান,
+//  আবেগের ধারাবাহিকতা (দুঃখ → সান্ত্বনা → সংকল্প) এবং "hold"-এর মাধ্যমে অনুভব করার সময়।
+// ═══════════════════════════════════════════════════════════════════════════
+type Extra = { emo?: Emotion; g?: GestureName; pointAt?: string };
+const say = (who: string, to: string | string[], text: string, x: Extra = {}): Action => ({ t: "say", who, to, text, ...x });
+const nar = (text: string, dur?: number): Action => ({ t: "narrate", text, dur });
+const wait = (frames: number): Action => ({ t: "wait", frames });
+const beat = (who: string, emo: Emotion, x: { react?: "nod" | "shake" | "laugh" | "gasp" | "sigh" | "tilt"; look?: string; hold?: number } = {}): Action => ({ t: "beat", who, emo, ...x });
+
+export const dTea: Story = {
+  key: "d-tea-farewell",
+  title: "চায়ের দোকানের বিদায় (পরিচালকের কাট)",
+  en: "Tea-stall farewell — director's cut",
+  scene: "tea-stall",
+  logline: "ক্লান্ত পথচারী আসে, ব্যাগ নামায়, চা খায়, বেঞ্চে বসে মনের কষ্ট বলে — সান্ত্বনা পেয়ে ব্যাগ তুলে সত্যিই হেঁটে চলে যায়।",
+  roles: [
+    { id: "seller", pool: ["chaiwala"], spot: "counter" },
+    { id: "reader", pool: ["uncle", "grandpa"], spot: "bench-R", props: ["newspaper"] },
+    { id: "guest", pool: ["rickshaw", "farmer", "officeman"], spot: "front-counter", props: ["bag", "money"], hidden: true },
+  ],
+  beats: [
+    nar("ভোরের কুয়াশা কাটছে। রহমানিয়া চা স্টলের কেটলিতে প্রথম ধোঁয়া উঠছে।"),
+    beat("seller", "happy", { react: "nod", hold: 16 }),
+    say("seller", "reader", "মুরুব্বি, আজ চায়ের লিকারটা একটু কড়া হয়েছে — দেখেন তো!", { emo: "happy", g: "open" }),
+    say("reader", "seller", "আহা! এই ঘ্রাণেই সকালটা সার্থক।", { emo: "relieved" }),
+    { t: "par", actions: [{ t: "enter", who: "guest", from: "left", to: "front-counter" }, nar("এমন সময় কুয়াশা ভেদ করে ধীর পায়ে হেঁটে এল এক ক্লান্ত পথচারী — কাঁধ ঝুলে আছে, চোখ নিচু।")] },
+    beat("guest", "tired", { react: "sigh", look: "seller", hold: 36 }),
+    { t: "drop", who: "guest", prop: "bag" },
+    say("guest", "seller", "ভাই, এক কাপ চা দেন... সারা রাত বাসে ছিলাম।", { emo: "tired" }),
+    beat("seller", "worried", { react: "tilt", look: "guest", hold: 22 }),
+    say("seller", "guest", "আহারে! বসেন বসেন, গরম চা এক্ষুনি দিচ্ছি।", { emo: "worried", g: "open" }),
+    { t: "take", who: "seller", prop: "cup", from: "cups" },
+    { t: "give", from: "seller", to: "guest", prop: "cup", by: "none" },
+    { t: "use", who: "guest", kind: "drink" },
+    say("guest", "seller", "আহ্... এতক্ষণে প্রাণটা ফিরল।", { emo: "relieved" }),
+    say("reader", "guest", "ভাই, বেঞ্চে এসে বসুন। দাঁড়িয়ে চা খেতে নেই।", { emo: "happy", g: "beckon" }),
+    { t: "sit", who: "guest", spot: "bench-L" },
+    say("reader", "guest", "এত সকালে কোথা থেকে আসছেন?", { emo: "neutral" }),
+    say("guest", "reader", "ঢাকা থেকে। বাড়িতে মা খুব অসুস্থ... খবর পেয়ে রাতেই রওনা দিয়েছি।", { emo: "sad" }),
+    beat("reader", "sad", { react: "sigh", look: "guest", hold: 40 }),
+    say("guest", "reader", "ঠিকমতো পৌঁছাতে পারব কি না, সেটাই ভয়...", { emo: "crying" }),
+    beat("seller", "sad", { look: "guest", hold: 30 }),
+    say("reader", "guest", "আল্লাহ ভরসা, বাবা। মায়েরা সন্তানের মুখ দেখলেই অর্ধেক সুস্থ হয়ে যান।", { emo: "relieved", g: "open" }),
+    beat("guest", "relieved", { react: "nod", look: "reader", hold: 34 }),
+    say("guest", ["reader", "seller"], "ঠিকই বলেছেন। আর দেরি করা যাবে না।", { emo: "determined" }),
+    { t: "stand", who: "guest" },
+    { t: "walk", who: "guest", to: "front-counter" },
+    { t: "give", from: "guest", to: "seller", prop: "money", by: "none" },
+    { t: "use", who: "seller", kind: "count" },
+    say("seller", "guest", "মায়ের জন্য দোয়া রইল, ভাই। পৌঁছে খবর দেবেন।", { emo: "sad", g: "chest" }),
+    { t: "pickup", who: "guest", prop: "bag", side: -1 },
+    beat("guest", "determined", { look: "seller", hold: 14 }),
+    { t: "exit", who: "guest", via: "left", wave: true, glance: "seller" },
+    beat("seller", "sad", { react: "sigh", look: "road", hold: 46 }),
+    say("reader", "seller", "ছেলেটা ঠিকমতো পৌঁছাক...", { emo: "sad" }),
+    nar("কুয়াশা আবার ঘন হয়ে এল — আর কেটলির ধোঁয়ায় মিশে গেল একটা প্রার্থনা।"),
+  ],
+};
+
+export const dCourtyard: Story = {
+  key: "d-courtyard-report",
+  title: "রিপোর্ট কার্ড (পরিচালকের কাট)",
+  en: "The report card — director's cut",
+  scene: "courtyard",
+  logline: "মন-খারাপ শিশু বই ফেলে দেয়; নানির আলিঙ্গন, মায়ের পিঠা — তারপর বই তুলে সংকল্প নিয়ে ছুটে বেরিয়ে যায়।",
+  roles: [
+    { id: "nani", pool: ["grandma"], spot: "pidi", props: ["bowl"] },
+    { id: "mother", pool: ["mother"], spot: "kitchen", props: ["plate"] },
+    { id: "kid", pool: ["boyChild", "girlChild"], spot: "yard-right", props: ["book"], hidden: true },
+  ],
+  beats: [
+    nar("দুপুরের রোদ। উঠানে পিঁড়িতে বসে {nani} মটরশুঁটি ছাড়াচ্ছেন, রান্নাঘর থেকে পিঠার গন্ধ আসছে।"),
+    say("nani", "mother", "বউমা, আজ ওর রেজাল্ট দেওয়ার কথা না? এখনো ফিরল না যে!", { emo: "worried" }),
+    say("mother", "nani", "আসবে আম্মা, স্কুল ছুটি হতে একটু দেরি হয়েছে হয়তো।", { emo: "happy" }),
+    { t: "par", actions: [{ t: "enter", who: "kid", from: "right", to: { near: "nani", gap: 360 } }, nar("তখনই উঠানের মুখে দেখা গেল {kid}কে — আজ আর ছুটে নয়, পা টেনে টেনে ধীরে ধীরে হেঁটে আসছে।")] },
+    beat("kid", "sad", { react: "sigh", hold: 40 }),
+    { t: "drop", who: "kid", prop: "book" },
+    beat("nani", "worried", { react: "tilt", look: "kid", hold: 30 }),
+    say("nani", "kid", "কীরে সোনা, মুখটা এমন শুকনো কেন? কাছে আয়।", { emo: "worried", g: "beckon" }),
+    say("kid", "nani", "নানু... আমি অঙ্কে ফেল করেছি।", { emo: "crying" }),
+    beat("nani", "sad", { react: "sigh", look: "kid", hold: 34 }),
+    { t: "stand", who: "nani" },
+    { t: "walk", who: "nani", to: { near: "kid", gap: 120 } },
+    { t: "act", who: "nani", kind: "hug", to: "kid" },
+    say("nani", "kid", "ফেল করেছিস তো কী হয়েছে? হারলেই কি সব শেষ? পড়ে গেলে উঠে দাঁড়াতে হয়, দাদুভাই।", { emo: "relieved", g: "chest" }),
+    beat("kid", "relieved", { react: "nod", look: "nani", hold: 36 }),
+    { t: "walk", who: "mother", to: { near: "kid", gap: 150 } },
+    say("mother", "kid", "আগে গরম পিঠা খা, তারপর দুজনে মিলে অঙ্কটা আবার বুঝে নেব।", { emo: "happy", g: "open" }),
+    { t: "give", from: "mother", to: "kid", prop: "plate" },
+    say("kid", "mother", "সত্যি মা? তুমি আমাকে শেখাবে?", { emo: "excited" }),
+    say("mother", "kid", "সত্যি। কথা দিলাম।", { emo: "happy" }),
+    beat("kid", "determined", { look: "nani", hold: 24 }),
+    { t: "pickup", who: "kid", prop: "book", side: 1 },
+    say("kid", ["nani", "mother"], "এবার দেখে নিয়ো! আমি আগে পড়ে আসছি!", { emo: "determined", g: "chest" }),
+    { t: "act", who: "kid", kind: "jump" },
+    { t: "exit", who: "kid", via: "right", run: true, wave: true, glance: "nani" },
+    say("nani", "mother", "ছেলেটার চোখে আজ জেদ দেখলাম, বউমা। এই জেদই ওকে বড় করবে।", { emo: "proud" }),
+    beat("mother", "proud", { react: "nod", look: "nani", hold: 30 }),
+    nar("সেদিন উঠানে রেজাল্টের চেয়েও বড় কিছু বোনা হলো — ভরসা।"),
+  ],
+};
+
+export const dGhat: Story = {
+  key: "d-ghat-umbrella",
+  title: "ঘাটের ছাতা (পরিচালকের কাট)",
+  en: "The umbrella at the ferry — director's cut",
+  scene: "ghat",
+  logline: "শেষ খেয়ায় ওঠার আগে ছোট্ট শিশু ছুটে এসে ছাতা দিয়ে যায়; আলিঙ্গন, বিদায়, নৌকা ভেসে যায় — শিশু একা দাঁড়িয়ে হাত নাড়ে।",
+  roles: [
+    { id: "boatman", pool: ["boatman"], spot: "boat-stand", props: ["oar"] },
+    { id: "mom", pool: ["youngWoman", "hijabi", "mother"], spot: "ghat-B", props: ["bag"] },
+    { id: "kid", pool: ["boyChild", "girlChild"], spot: "ghat-A", props: ["umbrella"], hidden: true },
+  ],
+  beats: [
+    nar("গোধূলির আলো। মেঘ জমছে। শেষ খেয়ার নৌকা ঘাটে বাঁধা, আর {mom} বারবার পথের দিকে তাকাচ্ছেন।"),
+    beat("mom", "nervous", { look: "sky", hold: 28 }),
+    say("boatman", "mom", "আপা, আর দেরি করা যাবে না। ঝড় আসছে, এখনই ছাড়তে হবে।", { emo: "worried", g: "point", pointAt: "sky" }),
+    say("mom", "boatman", "আর একটু ভাই... আমার ছেলেটা বোধহয় আসছে।", { emo: "nervous" }),
+    { t: "par", actions: [{ t: "enter", who: "kid", from: "left", to: "ghat-A", run: true }, nar("ঠিক তখনই পাড় ধরে প্রাণপণে ছুটে এল {kid} — হাতে মায়ের ছাতা।")] },
+    beat("kid", "tired", { react: "sigh", look: "mom", hold: 40 }),
+    say("kid", "mom", "মা! ছাতা ফেলে এসেছিলে... বৃষ্টিতে ভিজে যাবে যে!", { emo: "worried" }),
+    { t: "walk", who: "mom", to: { near: "kid", gap: 150 } },
+    { t: "give", from: "kid", to: "mom", prop: "umbrella", by: "none" },
+    beat("mom", "love", { react: "tilt", look: "kid", hold: 34 }),
+    { t: "drop", who: "mom", prop: "bag" },
+    { t: "act", who: "mom", kind: "hug", to: "kid" },
+    say("mom", "kid", "পাগল ছেলে আমার! এইটুকু ছাতার জন্য এতটা পথ ছুটে এলি?", { emo: "love" }),
+    say("kid", "mom", "তুমি তাড়াতাড়ি ফিরে এসো, মা। আমি ঘাটে এসে বসে থাকব।", { emo: "sad" }),
+    beat("mom", "sad", { react: "sigh", look: "kid", hold: 40 }),
+    say("mom", "kid", "তিন দিন পরই ফিরব। দাদুর কথা শুনিস।", { emo: "sad", g: "chest" }),
+    { t: "pickup", who: "mom", prop: "bag", side: -1 },
+    { t: "sit", who: "mom", spot: "mid-sit" },
+    say("boatman", ["mom", "kid"], "এবার ছাড়ছি — বসে থাকুন, নড়বেন না।", { emo: "neutral" }),
+    say("kid", "mom", "মা! ভালো থেকো!", { emo: "sad", g: "wave" }),
+    say("mom", "kid", "তুইও, সোনা!", { emo: "sad", g: "wave" }),
+    beat("kid", "sad", { react: "sigh", look: "boat", hold: 70 }),
+    nar("নৌকা ধীরে ধীরে ঢেউয়ের ওপারে মিলিয়ে গেল — ঘাটে একা দাঁড়িয়ে রইল ছোট্ট একটা হাত-নাড়া।"),
+  ],
+};
+
+export const V13_STORIES: Story[] = [dTea, dCourtyard, dGhat];

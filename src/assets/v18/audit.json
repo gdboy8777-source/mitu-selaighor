@@ -1,0 +1,55 @@
+{
+ "stories": 50,
+ "seconds": 2861.333333333334,
+ "camPanPxPerSec": 23.4,
+ "camSpeedP95PxPerSec": 87,
+ "zoomChangePerMin": 0.62,
+ "reversalsPerMin": 2.81,
+ "shakePxRms": 0.11,
+ "whips": 0,
+ "cinemaShots": 194,
+ "cutsPerMin": 4.07,
+ "popOut": 0,
+ "popIn": 0,
+ "bigFaunaNearActorPct": 0.6,
+ "maxBigFaunaHopPx": 0,
+ "issuesWarn": 0,
+ "issuesError": 0,
+ "validateCritical": 4,
+ "validateMajor": 22,
+ "speakerOutOfFrame": 0,
+ "siteClipsOk": 11,
+ "siteClipsBad": [],
+ "worstCamPan": [
+  [
+   "tea-stall",
+   8,
+   37.5
+  ],
+  [
+   "tea-stall",
+   3,
+   37
+  ],
+  [
+   "v9-playground",
+   3,
+   36.9
+  ],
+  [
+   "courtyard",
+   3,
+   36.7
+  ],
+  [
+   "v9-playground",
+   8,
+   36.6
+  ],
+  [
+   "courtyard",
+   8,
+   36.2
+  ]
+ ]
+}

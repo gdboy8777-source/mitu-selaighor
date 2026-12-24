@@ -1,0 +1,79 @@
+name: render-mitu-selaighor
+on:
+  workflow_dispatch:
+    inputs:
+      shards:
+        description: "matrix job count (29925 must divide evenly: 21,25,35,45,57,63,75)"
+        default: "45"
+      limit:
+        description: "SMOKE TEST ONLY: render only first N frames of each shard (0 = full)"
+        default: "0"
+      release_tag:
+        description: "release tag for the final MP4"
+        default: "v1-video"
+permissions:
+  contents: write
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.m.outputs.matrix }}
+    steps:
+      - id: m
+        run: |
+          python3 - <<'PY' >> $GITHUB_OUTPUT
+          import json,os
+          n=int("${{ inputs.shards }}"); total=29925
+          assert total % n == 0, "shards must divide 29925 evenly"
+          print("matrix="+json.dumps({"shard":list(range(n))}))
+          PY
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm ci --no-audit --no-fund
+      - name: render frames (silent, no audio)
+        run: |
+          N=${{ inputs.shards }}; PER=$((29925 / N)); S=$(( ${{ matrix.shard }} * PER )); E=$(( S + PER ))
+          if [ "${{ inputs.limit }}" != "0" ]; then E=$(( S + ${{ inputs.limit }} )); fi
+          echo "shard ${{ matrix.shard }} frames [$S,$E)"
+          mkdir -p parts
+          npx tsx film/render.tsx video $S $E parts/part_$(printf %03d ${{ matrix.shard }}).mp4
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 parts/part_$(printf %03d ${{ matrix.shard }}).mp4 | tee parts/frames.txt
+          test "$(cat parts/frames.txt)" = "$((E - S))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part-${{ matrix.shard }}
+          path: parts/part_*.mp4
+          if-no-files-found: error
+          retention-days: 5
+  assemble:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/download-artifact@v4
+        with: { path: parts, pattern: "part-*", merge-multiple: true }
+      - name: concat in order + mux the original audio once
+        run: |
+          ls parts | sort > /tmp/list.txt; wc -l /tmp/list.txt
+          sed "s#^#file '$PWD/parts/#; s#\$#'#" /tmp/list.txt > /tmp/concat.txt
+          ffmpeg -y -loglevel error -f concat -safe 0 -i /tmp/concat.txt -c copy silent.mp4
+          ffmpeg -y -loglevel error -i silent.mp4 -i audio/mitu_selaighor_final.mp3 -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k mitu_selaighor.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate,duration,nb_frames -of default=nw=1 mitu_selaighor.mp4 | tee probe.txt
+      - uses: actions/upload-artifact@v4
+        with: { name: final-mp4, path: "mitu_selaighor.mp4\nprobe.txt", retention-days: 7 }
+      - name: publish release
+        if: ${{ inputs.limit == '0' }}
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          gh release create "${{ inputs.release_tag }}" mitu_selaighor.mp4 --title "মিতু সেলাইঘর — final MP4 (1920x1080, 30fps, H.264)" --notes "29,925 frames, ${{ inputs.shards }} matrix jobs, original audio muxed once. Source/audio/storyboard in repo." || gh release upload "${{ inputs.release_tag }}" mitu_selaighor.mp4 --clobber

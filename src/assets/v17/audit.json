@@ -1,0 +1,55 @@
+{
+ "stories": 50,
+ "seconds": 2861.166666666667,
+ "camPanPxPerSec": 27.8,
+ "camSpeedP95PxPerSec": 99,
+ "zoomChangePerMin": 1.11,
+ "reversalsPerMin": 2.85,
+ "shakePxRms": 0.11,
+ "whips": 0,
+ "cinemaShots": 194,
+ "cutsPerMin": 4.07,
+ "popOut": 0,
+ "popIn": 0,
+ "bigFaunaNearActorPct": 6.5,
+ "maxBigFaunaHopPx": 0,
+ "issuesWarn": 0,
+ "issuesError": 0,
+ "validateCritical": 4,
+ "validateMajor": 22,
+ "speakerOutOfFrame": 0,
+ "siteClipsOk": 11,
+ "siteClipsBad": [],
+ "worstCamPan": [
+  [
+   "v9-playground",
+   3,
+   57.5
+  ],
+  [
+   "v9-playground",
+   8,
+   55.7
+  ],
+  [
+   "kitchen-flat",
+   3,
+   49
+  ],
+  [
+   "kitchen-flat",
+   8,
+   49
+  ],
+  [
+   "tea-stall",
+   8,
+   43
+  ],
+  [
+   "tea-stall",
+   3,
+   42.6
+  ]
+ ]
+}

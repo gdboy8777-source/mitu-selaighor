@@ -1,0 +1,55 @@
+{
+ "before": {
+  "stories": 20,
+  "shots": 150,
+  "dutchShots": 18,
+  "dutchFrames": 1819,
+  "dutchPerStoryMax": 3,
+  "shortShots": 45,
+  "zoomPumps": 65,
+  "framesChecked": 2181,
+  "headCropped": 66,
+  "frames": 32329,
+  "kinds": {
+   "pov": 23,
+   "ots": 28,
+   "ecu-hands": 11,
+   "dutch": 18,
+   "cu": 37,
+   "ecu-eyes": 9,
+   "low": 8,
+   "high": 4,
+   "vertigo": 1,
+   "crash": 3,
+   "crane-up": 2,
+   "track-low": 4,
+   "orbit": 2
+  }
+ },
+ "after": {
+  "stories": 20,
+  "shots": 106,
+  "dutchShots": 2,
+  "dutchFrames": 108,
+  "dutchPerStoryMax": 1,
+  "shortShots": 1,
+  "zoomPumps": 0,
+  "framesChecked": 2143,
+  "headCropped": 0,
+  "frames": 32329,
+  "kinds": {
+   "pov": 20,
+   "ots": 19,
+   "ecu-hands": 11,
+   "cu": 30,
+   "ecu-eyes": 6,
+   "low": 5,
+   "high": 3,
+   "dutch": 2,
+   "crash": 3,
+   "crane-up": 2,
+   "track-low": 3,
+   "orbit": 2
+  }
+ }
+}
