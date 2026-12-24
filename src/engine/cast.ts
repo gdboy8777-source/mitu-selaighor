@@ -560,7 +560,7 @@ export function castStory(story: Story, seed: number): CastMember[] {
     let arch = r.pick(slot.pool);
     // বৈচিত্র্য: একই ভূমিকায় প্রায়ই ভিন্ন ধরনের মানুষ (মোটা, পাকা-চুল, আধুনিক, দৃষ্টিহীন…)
     const alt = ALT[arch];
-    if (alt && r.chance(0.5)) arch = r.pick(alt);
+    if (alt && r.chance(0.5) && !slot.name) arch = r.pick(alt);
     for (let i = 0; i < 6 && usedArch.has(arch) && slot.pool.length > 1; i++) arch = r.pick(slot.pool);
     usedArch.add(arch);
     const spec = makeCharacter(arch, seed + hashStr(slot.id), slot.id, used);

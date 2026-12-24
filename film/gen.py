@@ -145,7 +145,7 @@ for ci,c in enumerate(chap):
     roles_ids=roles_ids[:mx]
     if not roles_ids: roles_ids=['shiuli']
     old=n1>=23
-    spots_pool={'courtyard':['kitchen','pidi','door-step','yard-center','yard-right'],'rainy-home':['mid','cot-edge','by-door'],'bedroom':['bed-L','mid','bed-R','door'],'bazaar':['veg-stall','cust-A','cust-B','fish-stall','cust-C'],'street':['near-L','near-R','far-L','far-R']}[sc]
+    spots_pool={'courtyard':['yard-center','door-step','yard-right','kitchen','pidi'],'rainy-home':['mid','cot-edge','by-door'],'bedroom':['bed-L','mid','bed-R','door'],'bazaar':['veg-stall','cust-A','cust-B','fish-stall','cust-C'],'street':['near-L','near-R','far-L','far-R']}[sc]
     spotfor={}
     pref={'janahara':'pidi','rahima':'veg-stall','karim':'cust-B','shiuli':None}
     free=list(spots_pool)
